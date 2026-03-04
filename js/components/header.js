@@ -1,8 +1,10 @@
+import { getAssetPath } from '../router.js';
+
 const Header = {
     render: () => `
         <div class="container header-inner">
             <a href="/" class="logo" style="display: flex; align-items: center; text-decoration: none;">
-                <img src="/assets/logo.png" alt="Ashfield Travel Logo" style="height: 85px; width: auto; object-fit: contain;">
+                <img src="${getAssetPath('assets/logo.png')}" alt="Ashfield Travel Logo" style="height: 85px; width: auto; object-fit: contain;">
             </a>
             
             <nav class="nav-links" id="desktop-nav">

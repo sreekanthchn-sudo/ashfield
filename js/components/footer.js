@@ -1,3 +1,5 @@
+import { getAssetPath } from '../router.js';
+
 const Footer = {
     render: () => `
         <div class="section-primary section" style="padding: 60px 0 30px 0;">
@@ -5,7 +7,7 @@ const Footer = {
                 <!-- Brand Info -->
                 <div class="footer-col">
                     <a href="/" class="logo" style="margin-bottom: 30px; display: inline-block; background: var(--color-white); padding: 10px 15px; border-radius: 6px;">
-                        <img src="/assets/logo.png" alt="Ashfield Travel Logo" style="height: 90px; width: auto; object-fit: contain;">
+                        <img src="${getAssetPath('assets/logo.png')}" alt="Ashfield Travel Logo" style="height: 90px; width: auto; object-fit: contain;">
                     </a>
                     <p style="color: var(--color-border); font-size: 0.95rem; margin-bottom: 20px;">
                         Premium, private, well-organised holidays to India and Kerala for UK customers. Tailor-made experiences with handpicked luxury hotels.
