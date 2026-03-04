@@ -1,0 +1,4 @@
+.DS_Store
+server.py
+node_modules/
+.gemini/
