@@ -1,9 +1,21 @@
 import EnquiryForm from '../components/enquiry-form.js';
 import { packageDB } from '../data/packages.js';
 
+// Strip GitHub Pages base path (e.g. /ashfield) to match packageDB keys
+function getPackagePath() {
+    let path = window.location.pathname;
+    if (window.location.hostname.includes('github.io') && path !== '/') {
+        const segments = path.split('/').filter(Boolean);
+        if (segments.length > 0) {
+            path = '/' + segments.slice(1).join('/');
+        }
+    }
+    return path;
+}
+
 const PackageDetail = {
     render: async () => {
-        const path = window.location.pathname;
+        const path = getPackagePath();
         const pkg = packageDB[path];
 
         // Fallback for an unknown route
@@ -150,7 +162,7 @@ const PackageDetail = {
 
             // Pre-fill package interest if matching exactly
             const select = document.getElementById('package_interest');
-            const pkgTitle = packageDB[window.location.pathname]?.title;
+            const pkgTitle = packageDB[getPackagePath()]?.title;
 
             if (select && pkgTitle) {
                 // Determine if we need to add standard package titles dynamically, or just select
@@ -194,7 +206,7 @@ const PackageDetail = {
                 const origBtnDisplay = downloadBtn.style.display;
                 downloadBtn.style.display = 'none';
 
-                const pkgTitle = packageDB[window.location.pathname]?.title || 'Ashfield_Travel_Brochure';
+                const pkgTitle = packageDB[getPackagePath()]?.title || 'Ashfield_Travel_Brochure';
                 const filename = pkgTitle.replaceAll(' ', '_').toLowerCase() + '_brochure.pdf';
 
                 const opt = {
